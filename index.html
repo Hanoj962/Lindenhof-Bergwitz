@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Lindenhof Bergwitz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+ <style>
+        body { font-family: 'Lexend', sans-serif; background-color: #f8f9fa; color: #1a1a1a; }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        #toast { transform: translate(-50%, 100px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; }
+        #toast.show { transform: translate(-50%, 0); opacity: 1; }
+        .error-field { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+        #hero-slider { transition: opacity 0.6s ease, transform 0.6s ease; }
+        .slide-out { opacity: 0; transform: translateX(-60px); }
+        .slide-prepare { opacity: 0; transform: translateX(60px); transition: none !important; }
+        @keyframes slow-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+        .animate-slow-bounce { animation: slow-float 3s ease-in-out infinite; }
+        .dragging { opacity: 0.4; border-color: #000 !important; }
+        .drag-over { border-top: 2px solid #000 !important; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Status-Banner -->
+    <div id="toast" class="fixed bottom-8 left-1/2 z-[100] px-6 py-4 rounded-2xl shadow-2xl text-xs font-bold uppercase tracking-widest bg-black text-white flex items-center justify-center text-center gap-3 w-max max-w-[90vw]">
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 px-8 py-6 flex justify-between items-center glass">
+        <div class="text-xl font-bold tracking-tighter uppercase flex items-center gap-2">
+            <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-heart"><path d="M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Lindenhof Bergwitz
+        </div>
+        <a href="#catalog-section" class="text-xs uppercase tracking-widest font-semibold border-b-2 border-black pb-1">Zur Buchung</a>
+    </nav>
+
+    <!-- Hero-Bereich -->
+    <section class="relative overflow-hidden h-screen min-h-[500px] flex items-center justify-center px-6 text-center text-white bg-black">
+        <div id="hero-bg-1" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('Bild-See.jpg');"></div>
+        <div id="hero-bg-2" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"></div>
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10">
+            <div id="hero-slider">
+                <h1 class="text-6xl md:text-8xl mb-8 leading-tight">
+                    <span id="hero-line1">Bergwitz.</span> <br>
+                    <span id="hero-line2" class="italic text-gray-300 underline decoration-1 underline-offset-8">Einfach unvergesslich.</span>
+                </h1>
+            </div>
+            <p class="text-lg text-gray-200 max-w-2xl mx-auto mb-12">Kommen Sie uns besuchen.</p>
+        </div>
+         <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+            <a href="#info-section" title="Nach unten scrollen" class="block p-3 text-white/80 hover:text-white hover:scale-110 transition-all animate-slow-bounce">
+                <svg xmlns="http://w3.org" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Text-Bereich -->
+    <section id="info-section" class="scroll-mt-20 pt-20 pb-12 px-6 max-w-6xl mx-auto">
+        <div class="mb-12 border-b border-gray-200 pb-6">
+            <h2 class="text-4xl md:text-5xl serif text-black">Der Lindenhof</h2>
+        </div>
+        <div class="space-y-16" id="articles-container"></div>
+    </section>
+
+    <!-- Katalog-Bereich -->
+    <section id="catalog-section" class="scroll-mt-20 pt-12 pb-24 px-6 max-w-6xl mx-auto">
+
+        <div class="flex justify-between items-end mb-12 border-b border-gray-200 pb-6">
+            <h2 class="text-4xl md:text-5xl serif text-black">Unsere Angebote</h2>
+            <button onclick="refreshData()" title="Aktualisieren" class="p-3 text-gray-500 hover:text-black hover:bg-black hover:text-white transition rounded-full bg-white border border-gray-200 shadow-sm">
+                <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12" id="items-container"></div>
+    </section>
+
+    <!-- Fußzeile -->
+    <footer class="py-20 px-6 border-t border-gray-100 text-center">
+        <button onclick="loginAdmin()" class="text-[10px] text-gray-300 hover:text-gray-900 transition uppercase tracking-[0.3em]">System-Login</button>
+    </footer>
+
+    <!-- Eingabe-Modal -->
+    <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[2.5rem] max-w-md w-full shadow-2xl">
+            <h2 class="text-3xl mb-8 serif">Buchungsanfrage</h2>
+            <form id="entryForm" class="space-y-5" novalidate>
+                <div id="selectedItemTitle" class="font-semibold text-xl border-b pb-2 italic mb-4">...</div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col">
+                        <span id="lbl-fieldFirstName" class="text-[11px] text-gray-400 mb-1 opacity-0 transition-opacity duration-200 pointer-events-none">Vorname</span>
+                        <input type="text" id="fieldFirstName" placeholder="Vorname" oninput="updateFieldLabel(this)" class="w-full bg-gray-50 p-4 rounded-xl border border-transparent focus:border-black outline-none transition">
+                        <span id="err-fieldFirstName" class="text-[9px] text-red-500 uppercase font-bold hidden mt-1">Vorname fehlt</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="lbl-fieldLastName" class="text-[11px] text-gray-400 mb-1 opacity-0 transition-opacity duration-200 pointer-events-none">Nachname</span>
+                        <input type="text" id="fieldLastName" placeholder="Nachname" oninput="updateFieldLabel(this)" class="w-full bg-gray-50 p-4 rounded-xl border border-transparent focus:border-black outline-none transition">
+                        <span id="err-fieldLastName" class="text-[9px] text-red-500 uppercase font-bold hidden mt-1">Nachname fehlt</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col">
+                        <span id="lbl-fieldDate" class="text-[11px] text-gray-400 mb-1 opacity-0 transition-opacity duration-200 pointer-events-none">Datum</span>
+                        <input type="text" id="fieldDate" placeholder="Datum wählen" oninput="updateFieldLabel(this)" onchange="updateFieldLabel(this)" class="w-full bg-gray-50 p-4 rounded-xl border border-transparent focus:border-black outline-none transition cursor-pointer">
+                        <span id="err-fieldDate" class="text-[9px] text-red-500 uppercase font-bold hidden mt-1">Datum fehlt</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="lbl-fieldCount" class="text-[11px] text-gray-400 mb-1 opacity-0 transition-opacity duration-200 pointer-events-none">Anzahl Gäste</span>
+                        <input type="number" id="fieldCount" min="1" placeholder="Anzahl Gäste" oninput="updateFieldLabel(this)" class="w-full bg-gray-50 p-4 rounded-xl border border-transparent focus:border-black outline-none transition">
+                        <span id="err-fieldCount" class="text-[9px] text-red-500 uppercase font-bold hidden mt-1">Anzahl fehlt</span>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span id="lbl-fieldEmail" class="text-[11px] text-gray-400 mb-1 opacity-0 transition-opacity duration-200 pointer-events-none">E-Mail Adresse (optional)</span>
+                    <div class="flex items-center gap-2">
+                        <input type="email" id="fieldEmail" placeholder="E-Mail Adresse (optional)" oninput="updateFieldLabel(this)" class="w-full bg-gray-50 p-4 rounded-xl border border-transparent focus:border-black outline-none transition">
+                        <div class="relative group shrink-0">
+                            <button type="button" aria-label="Hinweis" class="w-11 h-11 rounded-xl bg-gray-50 text-gray-400 hover:text-black hover:bg-gray-100 flex items-center justify-center transition">
+                                <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            </button>
+                            <div class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 absolute bottom-full right-0 mb-2 w-60 p-3.5 bg-black text-white text-[11px] leading-relaxed rounded-2xl shadow-xl z-20">
+                                Die E-Mail-Adresse wird zusammen mit den anderen Daten verschlüsselt auf einem Server gespeichert und nach der Bearbeitung gelöscht. Sie ist nicht in Klartext auffindbar. 
+Dennoch ist die Angabe freiwillig.
+Wenn Sie keine E-Mail angeben werden Sie nach dem Absenden der Anfrage an ihren E-Mail-Dienst weitergeleitet, wo sie die Daten manuell übermitteln können.
+                                <div class="w-2.5 h-2.5 bg-black rotate-45 absolute -bottom-1 right-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="err-fieldEmail" class="text-[9px] text-red-500 uppercase font-bold hidden mt-1">E-Mail-Adresse</span>
+                </div>
+                <div id="formErrorSummary" class="text-[10px] text-red-500 font-bold uppercase hidden text-center">Bitte alle Felder korrekt ausfüllen</div>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" id="cancelEntryBtn" onclick="closeEntryModal()" class="flex-1 py-4 border rounded-xl text-[10px] font-bold uppercase transition">Abbrechen</button>
+                    <button type="submit" id="submitEntryBtn" class="flex-[2] bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase flex items-center justify-center transition">Anfrage senden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Zwischenfenster -->
+    <div id="stepModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[2.5rem] max-w-md w-full shadow-2xl text-center">
+                        <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-6">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h2 class="text-3xl mb-3 serif">Fast geschafft...</h2>
+            <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Ihre Anfrage für <span id="stepItemTitle" class="text-gray-600">...</span> wurde vorgemerkt.</p>
+            <div id="stepInfoText" class="bg-gray-50 p-5 rounded-2xl text-sm text-gray-600 leading-relaxed mb-8 text-left whitespace-pre-line"></div>
+            <a id="externalMailBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleExternalAction(event)" class="block w-full text-center bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-gray-800 transition">E-Mail-Programm öffnen</a>
+        </div>
+    </div>
+
+    <!-- Bestätigungs-Modal -->
+    <div id="doneModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[2.5rem] max-w-md w-full shadow-2xl text-center">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-big"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+            <h2 class="text-3xl mb-3 serif">Vielen Dank!</h2>
+            <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Ihre Anfrage für <span id="doneItemTitle" class="text-gray-600">...</span> ist eingegangen.</p>
+            <div id="doneInfoText" class="bg-gray-50 p-5 rounded-2xl text-sm text-gray-600 leading-relaxed mb-8 text-left whitespace-pre-line"></div>
+            <button onclick="closeDoneModal()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-gray-800 transition">Schließen</button>
+        </div>
+    </div>
+
+    <!-- Nachfrage-Modal -->
+    <div id="confirmEmptyEmailModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div class="bg-white p-10 rounded-[2.5rem] max-w-sm w-full shadow-2xl text-center">
+            <h2 class="text-2xl mb-3 serif">Ohne E-Mail anfragen?</h2>
+            <p class="text-sm text-gray-500 leading-relaxed mb-8">Sie haben keine E-Mail-Adresse angegeben. Wenn Sie fortfahren, werden Sie an ihren E-Mail-Dienst weitergeleitet.</p>
+            <div class="flex flex-col gap-3">
+                <button type="button" onclick="confirmWithoutEmail()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-gray-800 transition">Weiter ohne Angabe der E-Mail-Adresse</button>
+                <button type="button" onclick="cancelWithoutEmail()" class="w-full py-4 border rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-gray-50 transition">E-Mail noch ergänzen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin-Dashboard -->
+    <div id="adminPanel" class="hidden fixed inset-0 z-50 bg-[#f8f9fa] overflow-y-auto p-8">
+        <div class="max-w-6xl mx-auto">
+                        <div class="flex justify-between items-center mb-6">
+                <h2 class="text-4xl serif">Dashboard</h2>
+                <div class="flex items-center gap-3">
+                    <button onclick="refreshData()" title="Aktualisieren" class="p-2.5 text-gray-500 hover:bg-black hover:text-white transition rounded-full bg-white border border-gray-200 shadow-sm">
+                        <svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                    <button onclick="toggleAdmin()" class="uppercase text-xs font-bold border px-6 py-2 rounded-full bg-white hover:bg-black hover:text-white transition">Logout</button>
+                </div>
+            </div>
+
+
+            <!-- Tab-Navigation -->
+            <div class="flex gap-2 overflow-x-auto border-b border-gray-200 pb-4 mb-8">
+                <button type="button" id="tabBtn-records" onclick="switchTab('records')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black text-white transition shrink-0">Anfragen <span id="openRecordsBadge">(0)</span></button>
+                <button type="button" id="tabBtn-items" onclick="switchTab('items')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-gray-500 border border-gray-200 hover:text-black transition shrink-0">Angebote</button>
+                <button type="button" id="tabBtn-articles" onclick="switchTab('articles')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-gray-500 border border-gray-200 hover:text-black transition shrink-0">Texte</button>
+                <button type="button" id="tabBtn-slides" onclick="switchTab('slides')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-gray-500 border border-gray-200 hover:text-black transition shrink-0">Start-Texte</button>
+                <button type="button" id="tabBtn-backgrounds" onclick="switchTab('backgrounds')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-gray-500 border border-gray-200 hover:text-black transition shrink-0">Hintergrundbilder</button>
+                <button type="button" id="tabBtn-messages" onclick="switchTab('messages')" class="admin-tab-btn px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-gray-500 border border-gray-200 hover:text-black transition shrink-0">Bestätigungstexte</button>
+            </div>
+
+            <!-- Reiter 1: Eingänge -->
+            <div id="tabContent-records" class="admin-tab-content">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Offene Anfragen</h3>
+                        <div id="openRecordsList" class="space-y-3"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Bearbeitet</h3>
+                        <div id="doneRecordsList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reiter 2: Katalog-Einträge -->
+            <div id="tabContent-items" class="admin-tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="bg-white p-8 rounded-3xl border">
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Angebot bearbeiten</h3>
+                        <input type="hidden" id="editItemIndex">
+                        <input id="inputItemTitle" type="text" placeholder="Titel" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputItemImg" type="text" placeholder="Bild-URL oder Dateiname (z. B. Bild-See.jpg)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputItemImgName" type="text" placeholder="Bild-Name (z. B. Hofansicht)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <textarea id="inputItemDesc" placeholder="Beschreibung" class="w-full p-4 bg-gray-50 rounded-xl mb-4 h-32 outline-none border focus:border-black"></textarea>
+                        <button onclick="saveItem()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase">Speichern</button>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Angebotsportfolio</h3>
+                        <div id="adminItemsList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Reiter 3: Artikel-Texte -->
+            <div id="tabContent-articles" class="admin-tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="bg-white p-8 rounded-3xl border">
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Text bearbeiten</h3>
+                        <input type="hidden" id="editArticleIndex">
+                        <input id="inputArticleTitle" type="text" placeholder="Überschrift" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputArticleImg" type="text" placeholder="Bild-URL oder Dateiname (optional)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputArticleImgName" type="text" placeholder="Bild-Name (optional, Pflicht wenn Bild angegeben)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <textarea id="inputArticleDesc" placeholder="Beschreibungstext" class="w-full p-4 bg-gray-50 rounded-xl mb-4 h-32 outline-none border focus:border-black"></textarea>
+                        <button onclick="saveArticle()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase">Speichern</button>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Text-Portfolio</h3>
+                        <div id="adminArticlesList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reiter 4: Start-Texte -->
+            <div id="tabContent-slides" class="admin-tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="bg-white p-8 rounded-3xl border">
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Start-Texte (Slider)</h3>
+                        <input type="hidden" id="editSlideIndex">
+                        <input id="inputSlideLine1" type="text" placeholder="Zeile 1 (z. B. Urlaub auf dem Land.)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputSlideLine2" type="text" placeholder="Zeile 2 (kursiv, z. B. Lindenhof Bergwitz.)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <button onclick="saveSlide()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase">Text speichern</button>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Start-Texte Portfolio</h3>
+                        <div id="adminSlidesList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reiter 5: Hintergrundbilder -->
+            <div id="tabContent-backgrounds" class="admin-tab-content hidden">
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="bg-white p-8 rounded-3xl border">
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Hintergrundbilder (20s Slider)</h3>
+                        <input type="hidden" id="editBgIndex">
+                        <input id="inputBgName" type="text" placeholder="Bild-Name (z. B. Blick auf den See)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <input id="inputBgUrl" type="text" placeholder="Bild-URL oder Dateiname (z. B. Bild-See.jpg)" class="w-full p-4 bg-gray-50 rounded-xl mb-4 outline-none border focus:border-black">
+                        <button onclick="saveBackground()" class="w-full bg-black text-white py-4 rounded-xl text-[10px] font-bold uppercase">Bild speichern</button>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-gray-400 mb-4">Hintergrundbilder Portfolio</h3>
+                        <div id="adminBgList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reiter 6: System-Meldungen -->
+            <div id="tabContent-messages" class="admin-tab-content hidden">
+                <div class="bg-white p-8 rounded-3xl border">
+                    <h3 class="text-xs font-bold uppercase text-gray-400 mb-2">Info-Text nach Buchungsanfrage (Bestätigungs-Pop-up)</h3>
+                    <p class="text-xs text-gray-400 mb-6">Diese Texte werden Besuchern nach dem Absenden einer Anfrage angezeigt (gilt für alle Angebote).</p>
+                    <div class="grid md:grid-cols-3 gap-6 mb-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-500 mb-2">Standard-Text (mit E-Mail)</label>
+                            <textarea id="inputMsgDefault" class="w-full p-4 bg-gray-50 rounded-xl h-32 outline-none border focus:border-black text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-500 mb-2">Zwischenfenster (vor E-Mail-Programm)</label>
+                            <textarea id="inputMsgStep" class="w-full p-4 bg-gray-50 rounded-xl h-32 outline-none border focus:border-black text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-gray-500 mb-2">Alternativ-Text (ohne E-Mail, danach)</label>
+                            <textarea id="inputMsgNoEmail" class="w-full p-4 bg-gray-50 rounded-xl h-32 outline-none border focus:border-black text-sm"></textarea>
+                        </div>
+                    </div>
+                    <button onclick="saveMessages()" class="bg-black text-white px-8 py-4 rounded-xl text-[10px] font-bold uppercase">Bestätigungstexte speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+          
+ <script>
+
+        // ==========================================
+        // 1. KONFIGURATION & DATENSPEICHER
+        // ==========================================
+//alt        const JSONBIN_ID = "6b1e736c9ae09061bbab593e";
+        const API_KEY = "$2a$10$LA5U8zCFqyPixTbv1fg0WewrVJBdgl5cB9usRFrMu0UkhCzSzd8oO";
+        const API_URL = `https://api.jsonbin.io/v3/b/6b1e736c9ae09061bbab593e`;
+
+        const PUBLIC_KEY_B64 = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq/brWehjmRLuvPDmGWYPzUlt6OWZO5sn//n1iY/ECxpl3yYHMf3YwCSjrp9PexGJOYhjB7rXoyHtdEbE6VeLWmaAFImWVtlfNw0nYmnwjh2RFgjW0ZC19OF58+dKoMDfYIu+wPIQle30s1zpYyAxW4kqFY6uGJQTwZfl0hUtH8TlSQ/CyA934o+J6rnXMP+abzrI4RmqkUWuCeNCkCsKz/uPjDkpTM9oVr8ia7Tq2owuE8PvM3eUN19z4XsYZ0Ryj0YEX5tjrXdrw2XQsF5T/3UZ9hc968lmZWz3kESxgL7qckIq2jovaEgyy/KnAJBC7Idlq4rfcp428fjxUVB50QIDAQAB";
+        const ENCRYPTED_VAULT = {
+            salt: "ENoSZ3sh57LNUuCpfDH/CA==",
+            iv: "ia1JX43usA07QNPx",
+            data: "8pcDScZn/YGu2chgo4C6KSAhEXM7Y1T5nVLS9uXdbM3sU+xVYITjC2LTKh25vjJeYmDH5vN03B/YvdVriUeHb79yFun0Msq/4gqALWRJpp7NhZMCC7sSM39xnhFnLhwbCVbMp7LjfABORp3qMGFL4f1+2mNUCZePWnP52r2ugem+wbIzxWjwIRdDZp7VBs6GAf/evfUdQg7nMjCplMRxOVOQOx0ePE2HjwV1TDeK5f1dvSncg3v1VzFK+7hLgSHfV3xSN0KSSdcLHPqtGNHCaQTNu7+r8D/gW9k6CwCS5tEV5u/j2rsoqpr44b2VWy8Wo/jDM9BM6Wktd2OmOKQ330gdDqzlf72/4bwr6GkOCZhvCQI3c+ky2Slqtpx5WAfAluRsLhIqxShkdnTV7tn/qsKepd08xw2zL/ZhOeB1oB67Co17JY9SqL5gpTsoZZ4YZXAorj2mQyiSUUTfcxDeZpEWvsA3ASZ22YvkQvulJiBs/vgdfQ3CU85zSaRaR/B/s36M7pSNXe4x9C7qMVlDK9SAGnYLCJYYUsYuwKVG4usMdksjdE3g4HeqtD5qbZlSXYO6DdUMyNREua08pPy2ZA+G9ryygO5/eemiigLxX5ohlOaOuplHH3c6JVlNX9RQ3OL4n84ANibOUh6hEzJelI//4hjeHAHNr144TBcjW66KKrlONwpFpyz0fAjoHCnquFwXiWkNrJMSioPbR4tUS1yDjg0VUzca5svG4Yw1Wjq73j8bUzy8Nw0lOItepRA5cXJxfJHts34QYr4mkHoBXCOKaStEDpI5Dgipu3rdO58viUNg4UbuFGY0GknIELph7gZuVfYRa3cJpmE3HaLmKxJjSBoCM1rOcrRd9fMTA8OPweLXKDC/utmNphU+EaEMBYzNbV/wB80aXxjGoFZ/QAEDTtsgmtupj36guAIeD+cZDmD6t/lnwPTwS6yn0LliY8MGnZY37NU1jxoGgViLl44OopnkKb3pQNPUfgSo+uBU2CbkNdsJCm3F7oG2g96XaX3j8rqpr0DsTWX5GuBw8H2nhnzRc+CdGQMD67qYxK3/kJI8qEQJpwjRkIditBDMUpwmkF+w8ohmizNQtc9Kb9QfvImn4Cl3g9NAfz52+BJQiAD0K5/x5Ln2zzojWzHZAMEhD+4a+VdjA/qrcWMvF6rwNNl5Pjvhz7Ps5shPA5fumweiJfeEERFO2N1mmk4qQre3xMQwrAlufKPXLu5Gn7qnxPNkTI69OaP4qCIaSej5f7ECd8BBPBR0yIDXbYsW2/kRhVN0WkSuxO+wtRc5x9RWtg3wYZwr1LmtA84vkEa9eZLwBoEKu0m+/v1Rig+dbRhP0mdW3g3uMcBCA2TGG0zIz2i+C39KTqz/Qt97Cvqw/B5D2nNoMyAOZ/6ppeWGG2BQE8/ce5kFP/uNzBT2t+aPS3Ey4uFBz79Qat9O/lTAuJSMGG6v5saJzGSMuk3i5fygeE78F9yYW9jEW342clEiwJGGhZngzWMsZ5CPsSt/TXGWtC/m7VM/aApwh6lof3j1mlCKo1ZzpzcgV+ryLiRWTKdQJkudHOaPSo/UzzkHLVvcwHBPUGZzzvYODfQelybbS14tODQGjhc2ypxrfEwOm8WX2RR59H9qcnPLQRCs"
+        };
+
+ // Neutrale Zustandsvariablen (Mapping auf JSONBin-Schlüssel siehe loadRemoteData/saveRemoteData)
+        let items = [];       // JSONBin: vortraege (Katalog-Karten)
+        let articles = [];    // JSONBin: seitenTexte (Text-Abschnitte)
+        let records = [];     // JSONBin: anfragen (verschlüsselte Eingänge)
+        let slides = [];      // JSONBin: heroTexte (Hero-Text-Slider)
+        let backgrounds = []; // JSONBin: heroBilder (Hero-Hintergrundbilder)
+        let messages = {
+            default: "Vielen Dank für Ihre Buchung. Wir werden die Verfügbarkeit in ihrem Wunschzeitraum möglichst schnell überprüfen. Sie erhalten in den nächsten 7 Tagen eine E-Mail mit allen weiteren Informationen von uns. Bis Bald auf dem Lindenhof Bergwitz.", // JSONBin: bestaetigungsText
+            step: "Ihre Anfrage wurde vorgemerkt. Bitte klicken Sie jetzt auf den Button unten, um Ihr E-Mail-Programm mit der vorbereiteten Nachricht zu öffnen und diese abzusenden.", // JSONBin: zwischenfensterText
+            noEmail: "Vielen Dank für Ihre Buchung. Wir werden die Verfügbarkeit in ihrem Wunschzeitraum möglichst schnell überprüfen. Sie erhalten in den nächsten 7 Tagen eine E-Mail mit allen weiteren Informationen von uns. Bis Bald auf dem Lindenhof Bergwitz." // JSONBin: bestaetigungsTextOhneEmail
+        };
+
+        let unlockedKey = null;
+        let slideIdx = 0;
+        let bgIdx = 0;
+        let activeLayer = 1;
+        let isSubmitting = false;
+        let viewTimer = null;
+
+        // ==========================================
+        // 2. DATENSPEICHER & KRYPTOGRAFIE
+        // ==========================================
+
+        // Wandelt Base64 in einen ArrayBuffer um
+        const b64ToBuf = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+
+        // Wandelt einen ArrayBuffer in Base64 um
+        const bufToB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+        // Lädt alle Daten aus JSONBin und ordnet sie den neutralen Variablen zu
+        async function loadRemoteData(notify = false) {
+            try {
+                const res = await fetch(`${API_URL}/latest`, { headers: { "X-Master-Key": API_KEY }, cache: "no-store" });
+                if (!res.ok) throw new Error(res.status);
+                const data = (await res.json()).record;
+
+                items = data.vortraege || [];
+                articles = data.seitenTexte || [];
+                records = data.anfragen || [];
+                slides = data.heroTexte || [];
+                backgrounds = data.heroBilder || [];
+                if (data.bestaetigungsText) messages.default = data.bestaetigungsText;
+                if (data.zwischenfensterText) messages.step = data.zwischenfensterText;
+                if (data.bestaetigungsTextOhneEmail) messages.noEmail = data.bestaetigungsTextOhneEmail;
+
+                if (slides.length) {
+                    slideIdx = 0;
+                    document.getElementById('hero-line1').innerText = slides[0].zeile1;
+                    document.getElementById('hero-line2').innerText = slides[0].zeile2;
+                }
+                if (backgrounds.length) {
+                    bgIdx = 0;
+                    showBackground(0);
+                }
+                await render();
+                if (notify) showToast("Daten geladen");
+            } catch (err) {
+                if (notify) showToast("Ladefehler (" + err.message + ")", "error");
+            }
+        }
+
+        // Speichert alle neutralen Variablen unter den bestehenden JSONBin-Schlüsseln
+        async function saveRemoteData() {
+            try {
+                const payload = {
+                    vortraege: items,
+                    seitenTexte: articles,
+                    anfragen: records,
+                    heroTexte: slides,
+                    heroBilder: backgrounds,
+                    bestaetigungsText: messages.default,
+                    zwischenfensterText: messages.step,
+                    bestaetigungsTextOhneEmail: messages.noEmail
+                };
+                const res = await fetch(API_URL, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json", "X-Master-Key": API_KEY },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error(res.status);
+            } catch (err) {
+                showToast("Speicherfehler (" + err.message + ")", "error");
+            }
+        }
+
+        // Verschlüsselt einen Datensatz hybrid mit RSA-OAEP und AES-GCM
+        async function encryptRecord(obj) {
+            if (obj?.enc) return obj;
+            const pubKey = await crypto.subtle.importKey("spki", b64ToBuf(PUBLIC_KEY_B64), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+            const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, new TextEncoder().encode(JSON.stringify(obj)));
+            const encKey = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pubKey, await crypto.subtle.exportKey("raw", aesKey));
+            return { enc: true, done: !!obj.done, iv: bufToB64(iv), key: bufToB64(encKey), data: bufToB64(cipher) };
+        }
+
+        // Entschlüsselt einen Datensatz mithilfe des freigeschalteten privaten Schlüssels
+        async function decryptRecord(obj) {
+            if (!obj?.enc) return obj;
+            if (!unlockedKey) return { product: "Verschlüsselt", email: "-", date: "-", persons: "-", done: !!obj.done };
+            try {
+                const rawAes = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, unlockedKey, b64ToBuf(obj.key));
+                const aesKey = await crypto.subtle.importKey("raw", rawAes, { name: "AES-GCM" }, false, ["decrypt"]);
+                const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b64ToBuf(obj.iv)) }, aesKey, b64ToBuf(obj.data));
+                return { ...JSON.parse(new TextDecoder().decode(plain)), done: !!obj.done };
+            } catch {
+                return { product: "Fehler", email: "-", date: "-", persons: "-", done: !!obj.done };
+            }
+        }
+
+        // ==========================================
+        // 3. DARSTELLUNG & DRAG-AND-DROP
+        // ==========================================
+
+        // Zeigt eine kurze Benachrichtigung am unteren Bildschirmrand an
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.style.backgroundColor = type === 'error' ? '#ef4444' : '#000';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Lädt die aktuellen Daten manuell neu
+        function refreshData() {
+            loadRemoteData(true);
+        }
+
+        // Erzeugt eine einheitliche Listenzeile mit Griff, Vorschau, Bearbeiten- und Löschen-Button
+        function buildAdminRow(type, index, titleHtml, extraHtml = '') {
+            return `
+                <div draggable="true"
+                     ondragstart="startDrag(event, '${type}', ${index})"
+                     ondragover="overDrag(event)"
+                     ondragleave="leaveDrag(event)"
+                     ondrop="dropDrag(event, '${type}', ${index})"
+                     ondragend="endDrag(event)"
+                     class="drag-row p-4 bg-white border rounded-xl flex justify-between items-center text-xs transition-all">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <span title="Zum Verschieben ziehen" class="cursor-grab active:cursor-grabbing text-gray-400 hover:text-black p-1 shrink-0">
+                            <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/><circle cx="5" cy="19" r="1"/></svg>
+                        </span>
+                        ${extraHtml}
+                        <div class="truncate">${titleHtml}</div>
+                    </div>
+                    <div class="flex gap-4 shrink-0 ml-2">
+                        <button type="button" onclick="editEntry('${type}', ${index})" class="text-blue-500 font-bold uppercase">
+                            <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12H3"/><path d="M21 5H3"/><path d="M21.377 14.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 19H3"/></svg>
+                        </button>
+                        <button type="button" onclick="deleteEntry('${type}', ${index})" title="Löschen" class="text-gray-300 hover:text-red-500 transition flex items-center justify-center">
+                            <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        // Aktualisiert alle öffentlichen Bereiche und Dashboard-Listen
+        async function render() {
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setVal('inputMsgDefault', messages.default);
+            setVal('inputMsgStep', messages.step);
+            setVal('inputMsgNoEmail', messages.noEmail);
+
+            // Text-Abschnitte rendern (Magazin-Layout mit wechselndem Bildfluss)
+            let imgCount = 0;
+            document.getElementById('articles-container').innerHTML = articles.map(a => {
+                let imgTag = '';
+                if (a.img) {
+                    const side = (imgCount++ % 2 === 0) ? 'md:float-right md:ml-8' : 'md:float-left md:mr-8';
+                    imgTag = `<img src="${a.img}" alt="${a.imgName || a.title}" class="w-full md:w-72 h-52 object-cover rounded-2xl mb-4 md:mb-3 ${side}">`;
+                }
+                return `<article class="max-w-4xl flow-root"><h3 class="text-3xl md:text-4xl mb-4 serif text-black">${a.title}</h3>${imgTag}<p class="text-gray-500 text-lg leading-relaxed whitespace-pre-line">${a.desc}</p></article>`;
+            }).join('');
+
+            // Katalog-Karten rendern
+            document.getElementById('items-container').innerHTML = items.map((item, i) => `
+                <div class="rounded-[2rem] bg-white border border-gray-100 hover:shadow-xl transition-all overflow-hidden flex flex-col">
+                    ${item.img ? `<div class="h-64 w-full overflow-hidden"><img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div>` : ''}
+                    <div class="p-10 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-3xl mb-4 serif">${item.title}</h3>
+                            <p class="text-gray-500 mb-8 leading-relaxed whitespace-pre-line">${item.desc}</p>
+                        </div>
+                        <div><button onclick="openEntryModal(${i})" class="text-[10px] font-bold uppercase tracking-widest bg-gray-50 px-6 py-3 rounded-full hover:bg-black hover:text-white transition">Anfragen</button></div>
+                    </div>
+                </div>`).join('');
+
+            // Eingänge im Dashboard entschlüsseln und aufteilen
+            const panelOpen = !document.getElementById('adminPanel').classList.contains('hidden');
+            const list = (panelOpen && unlockedKey)
+                ? await Promise.all(records.map(async (r, i) => ({ ...(await decryptRecord(r)), idx: i })))
+                : records.map((r, i) => ({ product: "Verschlüsselt", email: "-", date: "-", persons: "-", done: !!r.done, idx: i }));
+
+            const openList = list.filter(r => !r.done);
+            const doneList = list.filter(r => r.done);
+            document.getElementById('openRecordsBadge').innerText = `(${openList.length})`;
+
+            const renderRecord = (r, isDone) => `
+                <div class="p-4 ${isDone ? 'bg-gray-50 border-gray-200 opacity-75' : 'bg-white shadow-sm'} border rounded-xl flex justify-between items-center text-xs">
+                    <div><b class="${isDone ? 'text-gray-600' : ''}">${r.product}</b><br><span class="text-gray-400">${r.firstName ? r.firstName + ' ' + r.lastName + ' | ' : ''}${r.email} | ${r.date} | ${r.persons} Pers.</span></div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleRecordStatus(${r.idx})" title="${isDone ? 'Zurück zu offen' : 'Als bearbeitet markieren'}" class="${isDone ? 'bg-gray-200 text-gray-600 hover:bg-black hover:text-white px-2.5 py-1.5' : 'bg-green-50 text-green-600 hover:bg-green-600 hover:text-white w-8 h-8 flex items-center justify-center'} rounded-lg font-bold transition">
+                            ${isDone ? '<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>' : '<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'}
+                        </button>
+                        <button onclick="deleteRecord(${r.idx})" class="text-red-500 font-bold uppercase"><svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                    </div>
+                </div>`;
+
+            document.getElementById('openRecordsList').innerHTML = openList.length ? openList.map(r => renderRecord(r, false)).join('') : '<p class="text-gray-400 text-xs italic">Keine offenen Anfragen.</p>';
+            document.getElementById('doneRecordsList').innerHTML = doneList.length ? doneList.map(r => renderRecord(r, true)).join('') : '<p class="text-gray-400 text-xs italic">Noch keine bearbeiteten Anfragen.</p>';
+
+            // Portfolios im Dashboard rendern
+            const imgBadge = obj => obj.img ? `<span title="Bild: ${obj.imgName || obj.img}" class="text-gray-400 inline-flex items-center gap-1 ml-2"><svg xmlns="http://w3.org" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>${obj.imgName ? `(${obj.imgName})` : ''}</span>` : '';
+
+            document.getElementById('adminItemsList').innerHTML = items.map((x, i) => buildAdminRow('items', i, `<span class="font-medium">${x.title}</span>${imgBadge(x)}`)).join('');
+            document.getElementById('adminArticlesList').innerHTML = articles.map((x, i) => buildAdminRow('articles', i, `<span class="font-medium">${x.title}</span>${imgBadge(x)}`)).join('');
+            document.getElementById('adminSlidesList').innerHTML = slides.map((x, i) => buildAdminRow('slides', i, `<span class="font-medium">${x.zeile1}</span><br><span class="text-gray-400 italic">${x.zeile2}</span>`)).join('');
+            document.getElementById('adminBgList').innerHTML = backgrounds.map((x, i) => buildAdminRow('backgrounds', i, `<span class="font-medium">${x.name || x.url}</span>`, `<img src="${x.url}" alt="${x.name || ''}" class="w-10 h-10 rounded-lg object-cover bg-gray-100 shrink-0 border">`)).join('');
+        }
+        // ==========================================
+        // 4. UNIVERSELLES DRAG-AND-DROP
+        // ==========================================
+        let dragState = { type: null, index: null };
+        const listsByType = { items: () => items, articles: () => articles, slides: () => slides, backgrounds: () => backgrounds };
+
+        // Startet den Ziehvorgang eines Listenelements
+        function startDrag(e, type, index) {
+            dragState = { type, index };
+            e.currentTarget.classList.add('dragging');
+        }
+
+        // Hebt die Zielposition beim Überziehen hervor
+        function overDrag(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        // Entfernt die Hervorhebung beim Verlassen eines Elements
+        function leaveDrag(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        // Sortiert das Element an der Zielposition ein und speichert
+        function dropDrag(e, type, targetIndex) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (dragState.type !== type || dragState.index === null || dragState.index === targetIndex) return;
+            const list = listsByType[type]();
+            const [moved] = list.splice(dragState.index, 1);
+            list.splice(targetIndex, 0, moved);
+            saveRemoteData();
+            if (type === 'slides' && slides.length) {
+                slideIdx = 0;
+                document.getElementById('hero-line1').innerText = slides[0].zeile1;
+                document.getElementById('hero-line2').innerText = slides[0].zeile2;
+            }
+            if (type === 'backgrounds' && backgrounds.length) {
+                bgIdx = 0;
+                showBackground(0);
+            }
+            render();
+            showToast("Reihenfolge gespeichert");
+        }
+
+        // Setzt den Drag-Zustand nach dem Loslassen zurück
+        function endDrag(e) {
+            e.currentTarget.classList.remove('dragging');
+            document.querySelectorAll('.drag-row').forEach(el => el.classList.remove('drag-over'));
+            dragState = { type: null, index: null };
+        }
+        // ==========================================
+        // 5. ADMIN-LOGIN & DASHBOARD-VERWALTUNG
+        // ==========================================
+
+        // Erzeugt Groß-/Kleinschreibungs-Varianten für die Passwortprüfung
+        function getCaseVariants(str) {
+            let res = [''];
+            for (const ch of str) {
+                const l = ch.toLowerCase(), u = ch.toUpperCase(), next = [];
+                for (const p of res) {
+                    next.push(p + l);
+                    if (u !== l) next.push(p + u);
+                }
+                res = next;
+                if (res.length > 64) break;
+            }
+            return [...new Set([str, str.toUpperCase(), str.toLowerCase(), ...res])];
+        }
+
+        // Entsperrt den privaten Schlüssel mit dem eingegebenen Passwort
+        async function loginAdmin() {
+            const input = prompt("Passwort:");
+            if (input === null) return;
+            const pw = input.trim();
+            if (!pw) return showToast("Falsch", "error");
+
+            for (const candidate of getCaseVariants(pw)) {
+                try {
+                    const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(candidate), "PBKDF2", false, ["deriveKey"]);
+                    const aesKey = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: new Uint8Array(b64ToBuf(ENCRYPTED_VAULT.salt)), iterations: 250000, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+                    const privRaw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b64ToBuf(ENCRYPTED_VAULT.iv)) }, aesKey, b64ToBuf(ENCRYPTED_VAULT.data));
+                    unlockedKey = await crypto.subtle.importKey("pkcs8", privRaw, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+                    toggleAdmin();
+                    return;
+                } catch {}
+            }
+            unlockedKey = null;
+            showToast("Falsch", "error");
+        }
+
+        // Öffnet oder schließt das Dashboard und löscht beim Logout den Schlüssel
+        async function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                switchTab('records');
+                await loadRemoteData();
+            } else {
+                unlockedKey = null;
+            }
+            await render();
+        }
+
+        // Wechselt zwischen den Reitern im Dashboard
+        function switchTab(name) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-black', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-500', 'border', 'border-gray-200');
+            });
+            document.getElementById('tabContent-' + name)?.classList.remove('hidden');
+            const btn = document.getElementById('tabBtn-' + name);
+            if (btn) {
+                btn.classList.remove('bg-white', 'text-gray-500', 'border', 'border-gray-200');
+                btn.classList.add('bg-black', 'text-white');
+            }
+        }
+
+        // Lädt einen Eintrag aus einer beliebigen Liste in das zugehörige Formular
+        function editEntry(type, i) {
+            const val = (id, v) => { document.getElementById(id).value = v ?? ''; };
+            if (type === 'items') {
+                const x = items[i];
+                val('editItemIndex', i); val('inputItemTitle', x.title); val('inputItemImg', x.img); val('inputItemImgName', x.imgName); val('inputItemDesc', x.desc);
+            } else if (type === 'articles') {
+                const x = articles[i];
+                val('editArticleIndex', i); val('inputArticleTitle', x.title); val('inputArticleImg', x.img); val('inputArticleImgName', x.imgName); val('inputArticleDesc', x.desc);
+            } else if (type === 'slides') {
+                const x = slides[i];
+                val('editSlideIndex', i); val('inputSlideLine1', x.zeile1); val('inputSlideLine2', x.zeile2);
+            } else if (type === 'backgrounds') {
+                const x = backgrounds[i];
+                val('editBgIndex', i); val('inputBgName', x.name); val('inputBgUrl', x.url);
+            }
+        }
+
+        // Löscht einen Eintrag aus einer beliebigen Liste
+        function deleteEntry(type, i) {
+            if ((type === 'slides' || type === 'backgrounds') && listsByType[type]().length <= 1) return showToast("Mindestens 1 Eintrag nötig", "error");
+            if (!confirm("Löschen?")) return;
+            listsByType[type]().splice(i, 1);
+            saveRemoteData();
+            if (type === 'slides') { slideIdx = 0; document.getElementById('hero-line1').innerText = slides[0].zeile1; document.getElementById('hero-line2').innerText = slides[0].zeile2; }
+            if (type === 'backgrounds') { bgIdx = 0; showBackground(0); }
+            render();
+        }
+        // Speichert einen Katalog-Eintrag (Angebot)
+        function saveItem() {
+            const idx = document.getElementById('editItemIndex').value;
+            const title = document.getElementById('inputItemTitle').value.trim();
+            const img = document.getElementById('inputItemImg').value.trim();
+            const imgName = document.getElementById('inputItemImgName').value.trim();
+            const desc = document.getElementById('inputItemDesc').value.trim();
+            if (!title || !desc) return showToast("Titel und Beschreibung nötig", "error");
+            if ((img && !imgName) || (!img && imgName)) return showToast("Bitte Bild-URL und Bild-Name angeben", "error");
+
+            const entry = { id: idx !== '' ? items[idx].id : Date.now(), title, img, imgName, desc };
+            if (idx !== '') items[idx] = entry; else items.push(entry);
+            ['editItemIndex', 'inputItemTitle', 'inputItemImg', 'inputItemImgName', 'inputItemDesc'].forEach(id => document.getElementById(id).value = '');
+            saveRemoteData(); render(); showToast("Gespeichert");
+        }
+
+        // Speichert einen Text-Abschnitt (Artikel unter Hero)
+        function saveArticle() {
+            const idx = document.getElementById('editArticleIndex').value;
+            const title = document.getElementById('inputArticleTitle').value.trim();
+            const img = document.getElementById('inputArticleImg').value.trim();
+            const imgName = document.getElementById('inputArticleImgName').value.trim();
+            const desc = document.getElementById('inputArticleDesc').value.trim();
+            if (!title || !desc) return showToast("Überschrift und Beschreibung nötig", "error");
+            if ((img && !imgName) || (!img && imgName)) return showToast("Bitte Bild-URL und Bild-Name angeben", "error");
+
+            const entry = { id: idx !== '' ? articles[idx].id : Date.now(), title, img, imgName, desc };
+            if (idx !== '') articles[idx] = entry; else articles.push(entry);
+            ['editArticleIndex', 'inputArticleTitle', 'inputArticleImg', 'inputArticleImgName', 'inputArticleDesc'].forEach(id => document.getElementById(id).value = '');
+            saveRemoteData(); render(); showToast("Text gespeichert");
+        }
+
+        // Speichert einen Hero-Text-Slide
+        function saveSlide() {
+            const idx = document.getElementById('editSlideIndex').value;
+            const zeile1 = document.getElementById('inputSlideLine1').value.trim();
+            const zeile2 = document.getElementById('inputSlideLine2').value.trim();
+            if (!zeile1 || !zeile2) return showToast("Beide Zeilen ausfüllen", "error");
+
+            const entry = { id: idx !== '' ? slides[idx].id : Date.now(), zeile1, zeile2 };
+            if (idx !== '') slides[idx] = entry; else slides.push(entry);
+            ['editSlideIndex', 'inputSlideLine1', 'inputSlideLine2'].forEach(id => document.getElementById(id).value = '');
+            slideIdx = 0;
+            document.getElementById('hero-line1').innerText = slides[0].zeile1;
+            document.getElementById('hero-line2').innerText = slides[0].zeile2;
+            saveRemoteData(); render(); showToast("Hero-Text gespeichert");
+        }
+
+        // Speichert ein Hero-Hintergrundbild
+        function saveBackground() {
+            const idx = document.getElementById('editBgIndex').value;
+            const name = document.getElementById('inputBgName').value.trim();
+            const url = document.getElementById('inputBgUrl').value.trim();
+            if (!name || !url) return showToast("Bitte Bild-Name und URL eingeben", "error");
+
+            const target = idx !== '' ? parseInt(idx) : backgrounds.length;
+            const entry = { id: idx !== '' ? backgrounds[target].id : Date.now(), name, url };
+            if (idx !== '') backgrounds[target] = entry; else backgrounds.push(entry);
+            ['editBgIndex', 'inputBgName', 'inputBgUrl'].forEach(id => document.getElementById(id).value = '');
+            bgIdx = target;
+            showBackground(bgIdx);
+            saveRemoteData(); render(); showToast("Hintergrundbild gespeichert");
+        }
+
+        // Speichert die drei System-Meldungen (mit E-Mail, Zwischenfenster, ohne E-Mail)
+        function saveMessages() {
+            const d = document.getElementById('inputMsgDefault').value.trim();
+            const s = document.getElementById('inputMsgStep').value.trim();
+            const n = document.getElementById('inputMsgNoEmail').value.trim();
+            if (!d || !s || !n) return showToast("Alle drei Texte dürfen nicht leer sein", "error");
+            messages = { default: d, step: s, noEmail: n };
+            saveRemoteData(); showToast("Bestätigungstexte gespeichert");
+        }
+
+        // Schaltet den Bearbeitungsstatus eines Eingangs um
+        function toggleRecordStatus(i) {
+            records[i].done = !records[i].done;
+            saveRemoteData(); render();
+            showToast(records[i].done ? "Als bearbeitet markiert" : "Wieder geöffnet");
+        }
+
+        // Löscht einen Eingang dauerhaft
+        function deleteRecord(i) {
+            records.splice(i, 1);
+            saveRemoteData(); render();
+        }
+        // ==========================================
+        // 6. EINGABEFORMULAR & VALIDIERUNG
+        // ==========================================
+        const FORM_FIELDS = ['fieldFirstName', 'fieldLastName', 'fieldDate', 'fieldCount', 'fieldEmail'];
+
+        //Blendet das kleine Label über einem ausgefüllten Eingabefeld ein oder aus
+        function updateFieldLabel(input) {
+            const lbl = document.getElementById('lbl-' + input?.id);
+            if (lbl) lbl.style.opacity = input.value.trim() ? '1' : '0';
+        }
+
+        // Entfernt alle Fehler-Markierungen im Eingabe-Modal
+        function clearFormErrors() {
+            FORM_FIELDS.forEach(id => {
+                document.getElementById(id)?.classList.remove('error-field');
+                document.getElementById('err-' + id)?.classList.add('hidden');
+            });
+            document.getElementById('formErrorSummary')?.classList.add('hidden');
+        }
+
+        // Öffnet das Eingabe-Modal für den gewählten Katalog-Eintrag
+        function openEntryModal(index) {
+            if (!items[index]) return;
+            clearFormErrors();
+            document.getElementById('selectedItemTitle').innerText = items[index].title;
+            document.getElementById('entryModal').classList.remove('hidden');
+        }
+
+        // Schließt das Eingabe-Modal
+        function closeEntryModal() {
+            document.getElementById('entryModal').classList.add('hidden');
+            clearFormErrors();
+        }
+
+        // Bestätigt das Absenden ohne E-Mail-Adresse
+        function confirmWithoutEmail() {
+            document.getElementById('confirmEmptyEmailModal').classList.add('hidden');
+            submitEntry();
+        }
+
+        // Kehrt zum E-Mail-Feld zurück
+        function cancelWithoutEmail() {
+            document.getElementById('confirmEmptyEmailModal').classList.add('hidden');
+            document.getElementById('fieldEmail').focus();
+        }
+
+        // Prüft die Eingaben im Formular vor dem Absenden
+        document.getElementById('entryForm').onsubmit = e => {
+            e.preventDefault();
+            clearFormErrors();
+            const val = id => document.getElementById(id).value.trim();
+            const markErr = id => { document.getElementById(id).classList.add('error-field'); document.getElementById('err-' + id).classList.remove('hidden'); return true; };
+
+            let invalid = false;
+            if (!val('fieldFirstName')) invalid = markErr('fieldFirstName');
+            if (!val('fieldLastName')) invalid = markErr('fieldLastName');
+            if (!val('fieldDate')) invalid = markErr('fieldDate');
+            if (!val('fieldCount') || parseInt(val('fieldCount')) < 1) invalid = markErr('fieldCount');
+            const mail = val('fieldEmail');
+            if (mail && (!mail.includes('@') || !mail.includes('.'))) invalid = markErr('fieldEmail');
+
+            if (invalid) return document.getElementById('formErrorSummary').classList.remove('hidden');
+            if (!mail) return document.getElementById('confirmEmptyEmailModal').classList.remove('hidden');
+            submitEntry();
+        };
+
+        // Verschlüsselt den neuen Eingang, speichert ihn und öffnet das nächste Modal
+        async function submitEntry() {
+            if (isSubmitting) return;
+            isSubmitting = true;
+            const submitBtn = document.getElementById('submitEntryBtn'), cancelBtn = document.getElementById('cancelEntryBtn');
+            const origHtml = submitBtn.innerHTML;
+            submitBtn.disabled = cancelBtn.disabled = true;
+            submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+            cancelBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            submitBtn.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+            try {
+                const product = document.getElementById('selectedItemTitle').innerText;
+                const firstName = document.getElementById('fieldFirstName').value.trim();
+                const lastName = document.getElementById('fieldLastName').value.trim();
+                const date = document.getElementById('fieldDate').value;
+                const persons = document.getElementById('fieldCount').value;
+                const email = document.getElementById('fieldEmail').value.trim();
+
+                await loadRemoteData();
+                records = await Promise.all(records.map(r => encryptRecord(r)));
+                records.push(await encryptRecord({ product, firstName, lastName, date, persons, email: email || "Keine E-Mail" }));
+                await saveRemoteData();
+
+                document.getElementById('doneItemTitle').innerText = product;
+                document.getElementById('doneInfoText').innerText = email ? messages.default : messages.noEmail;
+                const mailBtn = document.getElementById('externalMailBtn');
+                clearTimeout(viewTimer);
+                mailBtn.classList.remove('opacity-50', 'pointer-events-none');
+
+                closeEntryModal();
+                await render();
+                document.getElementById('entryForm').reset();
+                FORM_FIELDS.forEach(id => updateFieldLabel(document.getElementById(id)));
+
+                if (!email) {
+                    const subject = `Buchungsanfrage: ${product} (${firstName} ${lastName})`;
+                    const body = `Buchungsanfrage:\n\nAngebot: ${product}\nName: ${firstName} ${lastName}\nZeitraum: ${date}\nAnzahl Gäste: ${persons}\n\nDiese Nachricht wurde automatisch erstellt.`;
+                    const recipient = "jonah.degel" + "@" + "gmail.com";
+                    mailBtn.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+
+                    document.getElementById('stepItemTitle').innerText = product;
+                    document.getElementById('stepInfoText').innerText = messages.step;
+                    document.getElementById('stepModal').classList.remove('hidden');
+                } else {
+                    document.getElementById('doneModal').classList.remove('hidden');
+                }
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = cancelBtn.disabled = false;
+                submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                cancelBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.innerHTML = origHtml;
+            }
+        }
+
+        // Schaltet nach Klick auf den E-Mail-Button verzögert auf das Bestätigungs-Modal um
+        function handleExternalAction(e) {
+            const mailBtn = document.getElementById('externalMailBtn');
+            if (mailBtn.classList.contains('pointer-events-none')) return e.preventDefault();
+            clearTimeout(viewTimer);
+            mailBtn.classList.add('opacity-50', 'pointer-events-none');
+            viewTimer = setTimeout(() => {
+                document.getElementById('stepModal').classList.add('hidden');
+                mailBtn.classList.remove('opacity-50', 'pointer-events-none');
+                document.getElementById('doneModal').classList.remove('hidden');
+            }, 5000);
+        }
+
+        // Schließt das Bestätigungs-Modal
+        function closeDoneModal() {
+            clearTimeout(viewTimer);
+            document.getElementById('externalMailBtn')?.classList.remove('opacity-50', 'pointer-events-none');
+            document.getElementById('doneModal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 7. KALENDER, SLIDER & INITIALISIERUNG
+        // ==========================================
+        flatpickr("#fieldDate", {
+            mode: "range",
+            disableMobile: "true",
+            dateFormat: "d.m.Y",
+            minDate: "today",
+            locale: { firstDayOfWeek: 1 },
+            onChange: (_, __, inst) => updateFieldLabel(inst.element),
+            onOpen: (_, __, inst) => { inst.calendarContainer.style.borderRadius = "20px"; inst.calendarContainer.style.boxShadow = "0 25px 50px -12px rgba(0, 0, 0, 0.25)"; }
+        });
+
+        // Blendet ein Hero-Hintergrundbild weich auf die nächste Ebene über
+        function showBackground(index) {
+            if (!backgrounds.length) return;
+            const bg1 = document.getElementById('hero-bg-1'), bg2 = document.getElementById('hero-bg-2');
+            const [showEl, hideEl] = activeLayer === 1 ? [bg2, bg1] : [bg1, bg2];
+            showEl.style.backgroundImage = `url('${backgrounds[index].url}')`;
+            showEl.classList.replace('opacity-0', 'opacity-100');
+            hideEl.classList.replace('opacity-100', 'opacity-0');
+            activeLayer = activeLayer === 1 ? 2 : 1;
+        }
+
+        // Wechselt alle 5 Sekunden den Hero-Text
+        setInterval(() => {
+            if (slides.length <= 1) return;
+            const slider = document.getElementById('hero-slider');
+            slider.classList.add('slide-out');
+            setTimeout(() => {
+                slideIdx = (slideIdx + 1) % slides.length;
+                document.getElementById('hero-line1').innerText = slides[slideIdx].zeile1;
+                document.getElementById('hero-line2').innerText = slides[slideIdx].zeile2;
+                slider.classList.remove('slide-out');
+                slider.classList.add('slide-prepare');
+                requestAnimationFrame(() => requestAnimationFrame(() => slider.classList.remove('slide-prepare')));
+            }, 600);
+        }, 5000);
+
+        // Wechselt alle 10 Sekunden das Hero-Hintergrundbild
+        setInterval(() => {
+            if (backgrounds.length <= 1) return;bgIdx = (bgIdx + 1) % backgrounds.length; showBackground(bgIdx);
+}, 10000);
+// Startet die Anwendung und lädt die Live-Daten
+loadRemoteData();
+</script>
+</body>
+</html>
