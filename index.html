@@ -87,10 +87,28 @@
     </section>
 
     <!-- Fußzeile -->
-    <footer class="py-20 px-6 border-t border-gray-100 text-center">
-        <button onclick="loginAdmin()" class="text-[10px] text-gray-300 hover:text-gray-900 transition uppercase tracking-[0.3em]">System-Login</button>
-
+    <footer class="py-20 px-6 bg-gray-100 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 text-center">
+                <div class="space-y-2 md:text-left">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Lindenhof Bergwitz</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Lindenstraße 4, 06901 Kemberg OT Bergwitz</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">
+                        Kontakt: <a href="mailto:jonah.degel@gmail.com" class="text-gray-600 hover:text-black underline underline-offset-4 transition">E-Mail an Jonah</a>
+                    </p>
+                </div>
+                <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em] md:text-right">
+                    © 2026 Lindenhof Bergwitz / Jonah
+                </p>
+            </div>
+            <div class="mt-12 text-center">
+                <button onclick="loginAdmin()" class="text-[10px] text-gray-300 hover:text-gray-900 transition uppercase tracking-[0.3em]">System-Login</button>
+            </div>
+        </div>
     </footer>
+
+
+
 
     <!-- Eingabe-Modal -->
     <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
